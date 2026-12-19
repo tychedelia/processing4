@@ -31,6 +31,8 @@ import org.eclipse.jdt.core.dom.SingleVariableDeclaration;
 import org.eclipse.jdt.core.dom.TypeDeclaration;
 import org.eclipse.jdt.core.dom.VariableDeclarationFragment;
 
+import processing.app.syntax.CompletionPanel;
+
 
 // TODO when building the label in some variants in this file,
 //      getReturnType2() is used instead of getReturnType().
@@ -38,7 +40,7 @@ import org.eclipse.jdt.core.dom.VariableDeclarationFragment;
 //      and if so, use makeLabel() and makeCompletion() more [fry 180326]
 //      https://help.eclipse.org/neon/index.jsp?topic=%2Forg.eclipse.jdt.doc.isv%2Freference%2Fapi%2Forg%2Feclipse%2Fjdt%2Fcore%2Fdom%2FMethodDeclaration.html
 
-public class CompletionCandidate implements Comparable<CompletionCandidate> {
+public class CompletionCandidate implements Comparable<CompletionCandidate>, CompletionPanel.Item {
   private final String elementName;
   private final String label; // the toString value
   private final String completion;
@@ -327,6 +329,17 @@ public class CompletionCandidate implements Comparable<CompletionCandidate> {
     }
     compBuilder.append(')');
     return compBuilder.toString();
+  }
+
+
+  @Override
+  public CompletionPanel.Kind getKind() {
+    return switch (type) {
+      case LOCAL_VAR -> CompletionPanel.Kind.LOCAL;
+      case LOCAL_FIELD, PREDEF_FIELD -> CompletionPanel.Kind.FIELD;
+      case LOCAL_METHOD, PREDEF_METHOD -> CompletionPanel.Kind.METHOD;
+      default -> CompletionPanel.Kind.CLASS;
+    };
   }
 
 

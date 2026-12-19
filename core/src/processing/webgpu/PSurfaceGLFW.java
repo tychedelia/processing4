@@ -207,7 +207,7 @@ public class PSurfaceGLFW implements PSurface {
 
         charCallback = GLFWCharCallback.create((win, codepoint) -> {
             if (surfaceId != 0) {
-                PWebGPU.inputChar(surfaceId, 0, codepoint);
+                PWebGPU.inputChar(codepoint);
             }
             if (sketch != null) {
                 sketch.postEvent(new KeyEvent(null, System.currentTimeMillis(),

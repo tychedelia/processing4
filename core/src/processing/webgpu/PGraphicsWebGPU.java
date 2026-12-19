@@ -531,38 +531,51 @@ public class PGraphicsWebGPU extends PGraphics {
     public void directionalLight(float r, float g, float b,
                                  float nx, float ny, float nz) {
         if (graphicsId == 0) return;
-        long light = PWebGPU.lightCreateDirectional(graphicsId, r, g, b, 1.0f, 600.0f);
+        colorCalc(r, g, b);
+        long light = PWebGPU.lightCreateDirectional(graphicsId, calcR, calcG, calcB, 1.0f, 1.0f);
         PWebGPU.transformSetRotation(light, nx, ny, nz);
+        PWebGPU.light(graphicsId, light);
     }
 
     @Override
     public void pointLight(float r, float g, float b,
                            float x, float y, float z) {
         if (graphicsId == 0) return;
-        long light = PWebGPU.lightCreatePoint(graphicsId, r, g, b, 1.0f, 100000.0f, 800.0f, 0.0f);
+        colorCalc(r, g, b);
+        long light = PWebGPU.lightCreatePoint(graphicsId, calcR, calcG, calcB, 1.0f, 1.0f, 0.0f, 2.0f, 0.0f, 0.0f);
         PWebGPU.transformSetPosition(light, x, y, z);
+        PWebGPU.light(graphicsId, light);
     }
 
-    public long directionalLight(float r, float g, float b, float illuminance) {
+    public long directionalLight(float r, float g, float b, float strength) {
         if (graphicsId == 0) return 0;
-        return PWebGPU.lightCreateDirectional(graphicsId, r, g, b, 1.0f, illuminance);
+        colorCalc(r, g, b);
+        long light = PWebGPU.lightCreateDirectional(graphicsId, calcR, calcG, calcB, 1.0f, strength);
+        PWebGPU.light(graphicsId, light);
+        return light;
     }
 
     public long pointLight(float r, float g, float b,
-                           float intensity, float range, float radius,
+                           float strength, float range, float radius,
                            float x, float y, float z) {
         if (graphicsId == 0) return 0;
-        long light = PWebGPU.lightCreatePoint(graphicsId, r, g, b, 1.0f, intensity, range, radius);
+        colorCalc(r, g, b);
+        long light = PWebGPU.lightCreatePoint(graphicsId, calcR, calcG, calcB, 1.0f, strength, 0.0f, 2.0f, range, radius);
         PWebGPU.transformSetPosition(light, x, y, z);
+        PWebGPU.light(graphicsId, light);
         return light;
     }
 
     public long spotLight(float r, float g, float b,
-                          float intensity, float range, float radius,
+                          float strength, float range, float radius,
                           float innerAngle, float outerAngle) {
         if (graphicsId == 0) return 0;
-        return PWebGPU.lightCreateSpot(graphicsId, r, g, b, 1.0f,
-                intensity, range, radius, innerAngle, outerAngle);
+        float softness = outerAngle > 0 ? 1.0f - innerAngle / outerAngle : 0.0f;
+        colorCalc(r, g, b);
+        long light = PWebGPU.lightCreateSpot(graphicsId, calcR, calcG, calcB, 1.0f,
+                strength, 0.0f, 2.0f, range, radius, outerAngle, softness);
+        PWebGPU.light(graphicsId, light);
+        return light;
     }
 
     // ── Images / shapes ─────────────────────────────────────────────────

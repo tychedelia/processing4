@@ -2872,19 +2872,22 @@ public abstract class Editor extends JFrame implements RunnerListener {
 
 
   public void statusToolTip(JComponent comp, String message, boolean error) {
+    comp.setToolTipText(toolTipContent(message, error ? toolTipErrorColor : toolTipWarningColor));
+  }
+
+
+  protected String toolTipContent(String message, String background) {
     // Adjust margin if the UI zoom has been manually set larger/smaller
     int m = Toolkit.zoom(5);
     String css =
       // https://github.com/AdoptOpenJDK/openjdk-jdk8u/blob/master/jdk/src/share/classes/javax/swing/plaf/basic/BasicToolTipUI.java
       "margin: 0 -3 0 -3;" +  // Basic LAF adds 3px to either side; yay!
       String.format("padding: %d %d %d %d; ", m, m*2, m, m*2) +
-      "background: " + (error ? toolTipErrorColor : toolTipWarningColor) + ";" +
+      "background: " + background + ";" +
       "color: " + toolTipTextColor + ";" +
       "font-family: " + toolTipFont.getFontName() + ", sans-serif;" +
       "font-size: " + toolTipFont.getSize() + "px;";
-    String content =
-      "<html> <div style='" + css + "'>" + message + "</div> </html>";
-    comp.setToolTipText(content);
+    return "<html> <div style='" + css + "'>" + message + "</div> </html>";
   }
 
 

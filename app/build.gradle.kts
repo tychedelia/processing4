@@ -443,6 +443,26 @@ tasks.register<Copy>("includeJavaMode") {
     into(composeResources("modes/java/mode"))
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
+tasks.register<Sync>("includePythonRuntime") {
+    dependsOn(":python:runtime:pythonRuntime")
+    from(project(":python:runtime").layout.buildDirectory.dir("python/runtime"))
+    into(composeResources("modes/python/runtime"))
+}
+tasks.register<Copy>("includePythonMode") {
+    val python = project(":python")
+    dependsOn(python.tasks.jar)
+    from(python.tasks.jar) {
+        into("mode")
+    }
+    from(python.configurations.runtimeClasspath) {
+        include("org.eclipse.lsp4j*.jar", "gson-*.jar")
+        into("mode")
+    }
+    from(python.layout.projectDirectory) {
+        include("mode.properties", "keywords.txt", "theme/**")
+    }
+    into(composeResources("modes/python"))
+}
 tasks.register<Copy>("includeJdk") {
     val jdkVersion = 25
     val jdkHome = project.the<JavaToolchainService>().launcherFor {
@@ -523,6 +543,8 @@ tasks.register("includeProcessingResources"){
     dependsOn(
         "includeCore",
         "includeJavaMode",
+        "includePythonMode",
+        "includePythonRuntime",
         "includeSharedAssets",
         "includeProcessingExamples",
         "includeProcessingWebsiteExamples",

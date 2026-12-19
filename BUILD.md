@@ -8,6 +8,7 @@ _**Note:** A paid subscription is **not** required. Everything needed to build a
 
 1. [Download IntelliJ IDEA](https://www.jetbrains.com/idea/download/) and install it.
 1. Install [Rust](https://rustup.rs/). It is needed to build `libprocessing`, the native library behind the WebGPU renderer.
+1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/). It is needed to build the Python runtime that ships with Python mode.
 1. Clone the `processing4` repository locally, including its submodules (`git clone --recursive`, or `git submodule update --init --recursive` in an existing clone).
 1. Open the cloned repository in **IntelliJ IDEA**.
 1. When prompted, select **Trust Project**. (You can preview the project in Safe Mode, but you will not be able to build Processing.)
@@ -46,7 +47,7 @@ If you prefer not to use an IDE, you can also build Processing directly from the
 
 ### Set Up the Environment
 
-If you don't have them installed, you will need to install [Git](https://git-scm.com/downloads), [Gradle](https://gradle.org/install/) and [Rust](https://rustup.rs/) first. Then follow these steps:
+If you don't have them installed, you will need to install [Git](https://git-scm.com/downloads), [Gradle](https://gradle.org/install/), [Rust](https://rustup.rs/) and [uv](https://docs.astral.sh/uv/getting-started/installation/) first. Then follow these steps:
 
 1. **Clone the repository:**
     ```bash

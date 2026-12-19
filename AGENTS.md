@@ -29,6 +29,8 @@ When you help a contributor:
 | `java/` | Java mode. Compiles and runs `.pde` sketches. |
 | `java/preprocessor/` | ANTLR-based `.pde` to `.java` preprocessor. |
 | `java/libraries/` | Bundled libraries: `dxf`, `io`, `net`, `pdf`, `serial`, `svg`. |
+| `python/` | Python mode. Runs `.py` sketches with `processing_py` from `libprocessing`. |
+| `python/runtime/` | Builds the Python interpreter and packages bundled with the PDE. |
 | `app/` | The PDE (editor). Entry point is `app/src/processing/app/Base.java`. |
 | `app/ant/` | Java equivalents of Kotlin classes, used by the legacy Ant build. |
 | `libprocessing/` | Git submodule from [processing/libprocessing](https://github.com/processing/libprocessing). Rust native library behind the WebGPU renderer. |
@@ -40,6 +42,7 @@ When you help a contributor:
 
 - JDK 25 (Temurin). `gradle/gradle-daemon-jvm.properties` requests it.
 - Rust from [rustup](https://rustup.rs/). The `core` build calls `cargo` to build `libprocessing`.
+- [uv](https://docs.astral.sh/uv/). The `python:runtime` build uses it to build the bundled Python runtime.
 - Submodules. Run `git submodule update --init --recursive` if `libprocessing/` is empty. The build fails without it.
 
 ## Commands

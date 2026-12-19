@@ -108,8 +108,9 @@ public class Base {
    */
   private Mode nextMode;
 
-  /** Only one built-in Mode these days, removing the extra fluff. */
   private Mode coreMode;
+
+  private final List<Mode> coreModes = new ArrayList<>();
 
   // TODO can these be Set objects, or are they expected to be in order?
   private List<ModeContribution> contribModes;
@@ -730,8 +731,7 @@ public class Base {
 
 
   public List<Mode> getModeList() {
-    List<Mode> outgoing = new ArrayList<>();
-    outgoing.add(coreMode);
+    List<Mode> outgoing = new ArrayList<>(coreModes);
     if (contribModes != null) {
       for (ModeContribution contrib : contribModes) {
         outgoing.add(contrib.getMode());
@@ -754,6 +754,14 @@ public class Base {
       // PDE X calls getModeList() while it's loading, so coreModes must be set
       //coreModes = new Mode[] { javaModeContrib.getMode() };
       coreMode = javaModeContrib.getMode();
+      coreModes.add(coreMode);
+    }
+
+    ModeContribution pythonModeContrib =
+      ModeContribution.load(this, Platform.getContentFile("modes/python"),
+                            "processing.mode.python.PythonMode");
+    if (pythonModeContrib != null) {
+      coreModes.add(pythonModeContrib.getMode());
     }
   }
 
@@ -1491,6 +1499,12 @@ public class Base {
         // (Unless being called from, say, the Examples frame, which
         // uses a version of this function that takes a Mode object.)
         nextMode = getDefaultMode();
+        for (Mode mode : coreModes) {
+          if (mode.canEdit(pdeFile)) {
+            nextMode = mode;
+            break;
+          }
+        }
       }
 
       // Do some checks to make sure the file can be opened, and identify the
